@@ -1,0 +1,50 @@
+.text-input {
+  border: 1px solid #d8e0f0;
+  background-color: transparent;
+  border-radius: 14px;
+  font-size: 14px;
+  padding: 12px 14px;
+  outline: none;
+  font-weight: 200;
+}
+
+.text-input::placeholder {
+  color: #7d8592;
+  font-weight: 20;
+}
+
+.form-control {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 400;
+}
+
+.form-label {
+  color: #7d8592;
+  font-size: 12px;
+  padding-left: 6px;
+}
+
+.text-input:focus {
+  border-color: $primary-color;
+}
+
+.text-input:disabled {
+  border: 1px solid #d8e0f0;
+  color: #d8e0f0;
+}
+
+.form-label.error {
+  color: #f65160;
+}
+
+.text-input.error {
+  border-color: #f65160;
+}
+
+.error-message {
+  font-size: 14px;
+  color: #f65160;
+  padding-left: 10px;
+}
