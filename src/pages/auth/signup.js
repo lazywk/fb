@@ -1,18 +1,18 @@
 import { AuthLayout } from "../../components/layout/auth-layout.js";
-import { TextInput } from "../../components/ui/text-input.js";
+import { Input } from "../../components/ui/input.js";
 import { b } from "../../utils/component-builder.js";
 
 export function SignUpPage() {
   const state = { email: "", password: "" };
 
-  const emailInput = TextInput({
+  const emailInput = Input({
     id: "email",
     label: "Email",
     name: "email",
     onInput: (v) => (state.email = v),
   });
 
-  const passwordInput = TextInput({
+  const passwordInput = Input({
     id: "password",
     label: "Password",
     name: "password",

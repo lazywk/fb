@@ -18,6 +18,14 @@
   flex-direction: column;
   gap: 4px;
   font-weight: 400;
+  position: relative;
+}
+
+.input-type-toggler {
+  position: absolute;
+  right: 10px;
+  top: 32px;
+  cursor: pointer;
 }
 
 .form-label {

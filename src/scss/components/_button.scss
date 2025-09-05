@@ -1,6 +1,6 @@
 .btn {
   background-color: $primary-color;
-  border-radius: 14px;
+  border-radius: 12px;
   font-size: 14px;
   padding: 12px 14px;
   outline: none;
@@ -17,15 +17,29 @@
   gap: 5px;
 }
 
-.btn:hover {
-  background-color: #3a81eb;
-}
-
 .btn:active {
-  background-color: #1f6de0;
   scale: 97%;
 }
 
-.btn.disabled {
+.btn-default:hover {
+  background-color: #3a81eb;
+}
+
+.btn-default:active {
+  background-color: #1f6de0;
+}
+
+.btn-default:disabled {
   background-color: #ced5e0;
+}
+
+.btn-secondary {
+  background-color: #f4f9fd;
+  color: #0a1629;
+}
+
+.btn-outlined {
+  background-color: #ffffff;
+  border: 1px solid #3f8cff;
+  color: #3f8cff;
 }

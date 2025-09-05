@@ -8,6 +8,14 @@ $spacing-scale: 0 0.25rem 0.5rem 1rem 2rem 4rem;
     padding-left: nth($spacing-scale, $i + 1);
     padding-right: nth($spacing-scale, $i + 1);
   }
+  .pt-#{$i} {
+    padding-top: nth($spacing-scale, $i + 1);
+  }
+
+  .pb-#{$i} {
+    padding-bottom: nth($spacing-scale, $i + 1);
+  }
+
   .py-#{$i} {
     padding-top: nth($spacing-scale, $i + 1);
     padding-bottom: nth($spacing-scale, $i + 1);
@@ -22,10 +30,24 @@ $spacing-scale: 0 0.25rem 0.5rem 1rem 2rem 4rem;
     margin-left: nth($spacing-scale, $i + 1);
     margin-right: nth($spacing-scale, $i + 1);
   }
+
+  .mt-#{$i} {
+    margin-top: nth($spacing-scale, $i + 1);
+  }
+
+  .mb-#{$i} {
+    margin-bottom: nth($spacing-scale, $i + 1);
+  }
+
   .my-#{$i} {
     margin-top: nth($spacing-scale, $i + 1);
     margin-bottom: nth($spacing-scale, $i + 1);
   }
+}
+
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .w-full {
@@ -40,4 +62,11 @@ $spacing-scale: 0 0.25rem 0.5rem 1rem 2rem 4rem;
 
 .text-center {
   text-align: center;
+}
+
+.selection-none {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
 }

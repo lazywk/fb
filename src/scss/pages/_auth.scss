@@ -42,9 +42,36 @@
   font-size: 22px;
 }
 
-.login-from {
+.login-form {
   max-width: 400px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
+}
+
+.login-form-bottom {
+  display: flex;
+  justify-content: space-between;
+}
+
+.login-link {
+  color: #7d8592;
+  font-size: 14px;
+}
+
+.login-remember {
+  color: #7d8592;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.login-form .btn {
+  min-width: 170px;
+}
+
+.get-register-link {
+  color: #3f8cff;
+  font-size: 14px;
 }
