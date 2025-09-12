@@ -7,12 +7,14 @@ const routes = {
     import("../pages/auth/about.js").then((m) => m.TellAbout),
   "#/auth/company": () =>
     import("../pages/auth/company.js").then((m) => m.TellCompany),
+  "#/auth/invite": () =>
+    import("../pages/auth/invites.js").then((m) => m.InviteMembers),
   "#/": () => import("../pages/auth/welcome.js").then((m) => m.WelcomePage),
 };
 
 export function initRouter(app) {
   async function loadRoute() {
-    const path = window.location.hash || "#/";
+    const path = window.location.hash || "#/auth/sign-in";
     const loader = routes[path];
 
     app.innerHTML = "";

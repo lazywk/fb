@@ -1,0 +1,17 @@
+.radio-group {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.radio-group-label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #0a1629;
+  cursor: pointer;
+}
+
+.radio-group-label input {
+  cursor: pointer;
+}

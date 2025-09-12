@@ -1,0 +1,74 @@
+.select {
+  color: #0a1629;
+  position: relative;
+}
+
+.select-indicator {
+  position: absolute;
+  right: 14px;
+  top: 10px;
+}
+
+.select-trigger {
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1px solid #d8e0f0;
+  background-color: transparent;
+  text-align: start;
+}
+
+.select-trigger:focus {
+  outline: none;
+  border: 1px solid $primary-color;
+}
+
+.select-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 0 8px;
+  position: absolute;
+  background-color: white;
+  z-index: 2;
+  border: 1px solid $primary-color;
+  border-color: #d8e0f0;
+  border-radius: 14px;
+  right: 0;
+  left: 0;
+  top: 46px;
+  margin: auto;
+  box-shadow: 0 6px 58px 0 rgba(196, 203, 214, 0.1);
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-0px);
+  overflow-y: hidden;
+  transition: all 0.3s ease;
+}
+
+.select[data-open="true"] .select-content {
+  padding: 8px;
+  max-height: 200px;
+  opacity: 1;
+  transform: translateY(0);
+  overflow-y: auto;
+}
+
+.select-item {
+  padding: 10px;
+  border-radius: 12px;
+
+  &:hover {
+    transition: all 0.3s ease;
+    background-color: #3f8cff14;
+  }
+}
+
+.select-item:focus {
+  outline: none;
+  background-color: #3f8cff25;
+}
+
+.select-item[data-active="true"] {
+  background-color: #3f8cff25;
+  font-weight: bold;
+}

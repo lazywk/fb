@@ -6,17 +6,19 @@
   padding: 12px 14px;
   outline: none;
   font-weight: 200;
+  font-family: inherit;
 }
 
 .text-input::placeholder {
   color: #7d8592;
-  font-weight: 20;
+  font-weight: 300;
+  font-family: inherit;
 }
 
 .form-control {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0px;
   font-weight: 400;
   position: relative;
 }
@@ -25,13 +27,22 @@
   position: absolute;
   right: 10px;
   top: 32px;
+  background-color: transparent;
+  border: none;
   cursor: pointer;
+  color: #7d8592;
+}
+
+.input-type-toggler:focus {
+  outline: none;
+  color: $primary-color;
 }
 
 .form-label {
   color: #7d8592;
   font-size: 12px;
   padding-left: 6px;
+  margin-bottom: 4px;
 }
 
 .text-input:focus {
@@ -55,4 +66,15 @@
   font-size: 14px;
   color: #f65160;
   padding-left: 10px;
+}
+
+.otp-group {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.otp-input-item {
+  max-width: 52px;
+  text-align: center;
 }

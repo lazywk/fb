@@ -1,0 +1,44 @@
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.step-item {
+  color: #fff;
+  opacity: 0.5;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 18px;
+}
+
+.step-item.active {
+  opacity: 1;
+}
+
+.step-item-circle {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background-color: #ffffff4d;
+}
+
+.step-item-circle::after {
+  content: "";
+  position: absolute;
+  top: 28px;
+  width: 2px;
+  height: 20px;
+  display: block;
+  background-color: #fff;
+  border-radius: 4px;
+  left: 10px;
+}
+
+.step-item:last-child .step-item-circle::after {
+  display: none;
+}

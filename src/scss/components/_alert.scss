@@ -1,0 +1,14 @@
+.alert {
+  background-color: #f4f9fd;
+  padding: 8px 18px 16px;
+  border-radius: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  & span {
+    padding-top: 10px;
+    color: $primary-color;
+    font-size: 14px;
+  }
+}

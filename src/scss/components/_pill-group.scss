@@ -1,0 +1,29 @@
+.pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  row-gap: 10px;
+}
+
+.pill-group-label {
+  color: #7d8592;
+  font-size: 14px;
+  border: 1px solid #d8e0f0;
+  background-color: transparent;
+  border-radius: 10px;
+  font-size: 14px;
+  padding: 12px;
+  max-width: 90px;
+  width: 100%;
+  text-align: center;
+  cursor: pointer;
+
+  &[data-active="true"] {
+    background-color: $primary-color;
+    color: white;
+  }
+}
+
+.pill-group-label[data-active="true"] {
+  background-color: $primary-color;
+}

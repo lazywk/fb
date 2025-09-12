@@ -1,6 +1,6 @@
 import { Img } from "../../components/elements/img.js";
 import { Logo } from "../../components/elements/logo.js";
-import { AuthLayout } from "../../components/layout/auth-layout.js";
+import { LoginLayout } from "../../components/layout/login-layout.js";
 import { b } from "../../utils/component-builder.js";
 import LoginForm from "../../views/auth/login-form.js";
 
@@ -32,5 +32,5 @@ export function SignInPage() {
     signInForm
   );
 
-  return AuthLayout({ content });
+  return LoginLayout({ content });
 }
