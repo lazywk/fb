@@ -2,8 +2,9 @@ import Button from "../../components/ui/button.js";
 import Checkbox from "../../components/ui/checkbox.js";
 import { Input } from "../../components/ui/input.js";
 import Link from "../../components/ui/link.js";
-import { login } from "../../utils/auth.js";
+import { login, loginSuccess } from "../../utils/auth.js";
 import { b } from "../../utils/component-builder.js";
+import { showToast, toast } from "../../utils/show-toast.js";
 
 export default function LoginForm() {
   const state = { email: "", password: "", rememberMe: false };
@@ -42,16 +43,19 @@ export default function LoginForm() {
     e.preventDefault();
     Object.values(components).forEach((f) => f.clearError());
     login(state)
-      .then(() => console.log("success"))
+      .then(() => {
+        setTimeout(() => {
+          submitBtn.setLoading(false);
+          toast.success("Login is successifully");
+          loginSuccess();
+        }, 500);
+      })
       .catch((err) => {
+        submitBtn.setLoading(false);
         for (const [k, v] of Object.entries(err)) {
           components[k].setError(v);
         }
       });
-
-    setTimeout(() => {
-      submitBtn.setLoading(false);
-    }, 2000);
   }
 
   const submitBtn = Button({

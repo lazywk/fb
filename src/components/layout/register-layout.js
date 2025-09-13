@@ -1,7 +1,15 @@
+import {
+  getLocalData,
+  login,
+  loginSuccess,
+  onboardingPaths,
+  updateRegisterState,
+} from "../../utils/auth.js";
 import { b } from "../../utils/component-builder.js";
 import { Logo } from "../elements/logo.js";
 import Button from "../ui/button.js";
 import Steps from "../ui/steps.js";
+import { SVG } from "../ui/svg.js";
 
 const registerSteps = [
   "Valid your phone",
@@ -10,7 +18,7 @@ const registerSteps = [
   "Invite Team Members",
 ];
 
-export function RegisterLayout({ content }) {
+export function RegisterLayout({ content, state }) {
   let activeIndex = -2;
   const hash = window.location.hash;
   if (hash.endsWith("/sign-up")) {
@@ -37,11 +45,28 @@ export function RegisterLayout({ content }) {
     b("div", { className: "register-stepper" })
   );
 
+  const prevous = Button({
+    text: "Prevous",
+    variant: "outlined",
+    className: "register-prevous",
+    onClick: () => render(-1),
+  });
+
+  const next = Button({
+    text: "Next Step",
+    onClick: () => render(1),
+  });
+
+  SVG("/src/assets/arrow-right.svg").then((svgEl) => {
+    prevous.prepend(svgEl.cloneNode(true));
+    next.appendChild(svgEl.cloneNode(true));
+  });
+
   const bottomNavigation = b(
     "div",
     { className: "bottom-navigation" },
-    Button({ text: "Prevous", variant: "outlined", onClick: () => render(-1) }),
-    Button({ text: "Next Step", onClick: () => render(1) })
+    prevous,
+    next
   );
 
   const wrapper = b(
@@ -70,8 +95,28 @@ export function RegisterLayout({ content }) {
     )
   );
 
-  function render(to) {
+  function render(to, isInit) {
+    if (activeIndex == 3 && to > 0) {
+      const loginData = getLocalData("sign-up");
+      login({
+        email: loginData?.email ?? "test@gmail.com",
+        password: loginData?.password ?? "1234",
+        rememberMe: true,
+      }).then(() => loginSuccess());
+    } else if (activeIndex == 0 && to < 0) {
+      window.location.assign(`#/auth/sign-in`);
+      return;
+    }
+    if (!isInit) {
+      if (to > 0) {
+        updateRegisterState(state);
+      } else {
+        localStorage.removeItem(onboardingPaths[activeIndex]);
+      }
+    }
+
     activeIndex += to;
+    window.location.assign(`#/auth/${onboardingPaths[activeIndex]}`);
     const html = leftCover.querySelector(".register-stepper");
     html.innerHTML = "";
     html.append(
@@ -82,7 +127,7 @@ export function RegisterLayout({ content }) {
     );
   }
 
-  render(1);
+  render(1, true);
 
   return wrapper;
 }

@@ -1,15 +1,20 @@
 import { RegisterLayout } from "../../components/layout/register-layout.js";
 import RadioGroup from "../../components/ui/radio-group.js";
 import Select from "../../components/ui/select.js";
+import { getLocalData } from "../../utils/auth.js";
 import { b } from "../../utils/component-builder.js";
 
-const state = {};
-
 export function TellAbout() {
+  const state = getLocalData("about") ?? {
+    business_type: "",
+    best_role: "",
+    are_you_best: true,
+  };
+
   const content = b("div");
 
-  const countrySelect = Select({
-    value: state.country,
+  const serviceSelect = Select({
+    value: state.business_type,
     className: "register-country-selector w-full",
     label: "Work",
     options: [
@@ -18,20 +23,20 @@ export function TellAbout() {
       { id: "3", name: "Business" },
     ],
     setValue: (v) => {
-      state.country = v;
+      state.business_type = v;
       render();
     },
   });
 
-  const phoneGroup = b(
+  const serviceSelectGroup = b(
     "div",
     { className: "register-phone-group" },
     b("label", {}, "Why will you use the service?"),
-    b("div", { className: "inputs" }, countrySelect)
+    b("div", { className: "inputs" }, serviceSelect)
   );
 
-  const countrySelect2 = Select({
-    // value: state.country,
+  const roleSelect = Select({
+    value: state.best_role,
     className: "register-country-selector w-full",
     label: "Business Owner",
     options: [
@@ -40,16 +45,16 @@ export function TellAbout() {
       { id: "3", name: "Other" },
     ],
     setValue: (v) => {
-      state.country = v;
+      state.best_role = v;
       render();
     },
   });
 
-  const phoneGroup2 = b(
+  const roleSelectGroup = b(
     "div",
     { className: "register-phone-group" },
     b("label", {}, "What describes you best?"),
-    b("div", { className: "inputs" }, countrySelect2)
+    b("div", { className: "inputs" }, roleSelect)
   );
 
   const radioGroup = b(
@@ -63,9 +68,9 @@ export function TellAbout() {
         { value: "2", label: "No" },
       ],
       name: "test",
-      defaultValue: "2",
+      value: state?.are_you_best ? "1" : "2",
       setValue: (v) => {
-        state.country = v;
+        state.are_you_best = v == "1";
         render();
       },
     })
@@ -80,8 +85,8 @@ export function TellAbout() {
         console.log("submitted state: ", state);
       },
     },
-    phoneGroup,
-    phoneGroup2,
+    serviceSelectGroup,
+    roleSelectGroup,
     radioGroup
   );
 
@@ -91,5 +96,11 @@ export function TellAbout() {
   }
 
   render();
-  return RegisterLayout({ content });
+  return RegisterLayout({
+    content,
+    state: {
+      key: "about",
+      values: state,
+    },
+  });
 }

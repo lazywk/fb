@@ -1,4 +1,5 @@
 const routes = {
+  "#/fallback": () => import("../pages/initial.js").then((m) => m.InitialPage),
   "#/auth/sign-in": () =>
     import("../pages/auth/sign-in.js").then((m) => m.SignInPage),
   "#/auth/sign-up": () =>
@@ -10,11 +11,13 @@ const routes = {
   "#/auth/invite": () =>
     import("../pages/auth/invites.js").then((m) => m.InviteMembers),
   "#/": () => import("../pages/auth/welcome.js").then((m) => m.WelcomePage),
+  "#/dashboard": () =>
+    import("../pages/dashboard/dashboard.js").then((m) => m.Dashboard),
 };
 
 export function initRouter(app) {
   async function loadRoute() {
-    const path = window.location.hash || "#/auth/sign-in";
+    const path = window.location.hash || "#/fallback";
     const loader = routes[path];
 
     app.innerHTML = "";

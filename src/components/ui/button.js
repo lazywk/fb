@@ -4,8 +4,8 @@ function makeSpinner() {
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
   svg.setAttribute("viewBox", "0 0 24 24");
-  svg.setAttribute("width", "16");
-  svg.setAttribute("height", "16");
+  svg.setAttribute("width", "12");
+  svg.setAttribute("height", "12");
   svg.setAttribute("aria-hidden", "true");
   const c = document.createElementNS(ns, "circle");
   c.setAttribute("cx", "12");
@@ -29,6 +29,8 @@ function makeSpinner() {
  *  disabled?: boolean,
  *  loading?: boolean,
  *  spinner?: HTMLElement|SVGElement,
+ *  onClick?: (e: MouseEvent) => void,
+ *  onclick?: (e: MouseEvent) => void,
  *  btnProps?: Partial<HTMLButtonElement>
  * }} props
  */
@@ -42,10 +44,22 @@ export default function Button({
   disabled = false,
   loading = false,
   spinner,
+  onClick,
+  onclick,
   btnProps = {},
 } = {}) {
+  const VARIANTS = new Set(["default", "secondary", "outlined", "link"]);
+  if (!VARIANTS.has(variant)) variant = "default";
   if (iconPosition !== "left" && iconPosition !== "right")
     iconPosition = "left";
+
+  const {
+    onClick: onClickInProps,
+    onclick: onclickInProps,
+    type: btnType,
+    ...restBtnProps
+  } = btnProps;
+  const clickHandler = onClick || onclick || onClickInProps || onclickInProps;
 
   const leftSlot = b("span", { className: "btn-slot btn-slot-left" });
   const rightSlot = b("span", { className: "btn-slot btn-slot-right" });
@@ -68,22 +82,28 @@ export default function Button({
     .filter(Boolean)
     .join(" ");
 
-  const children = [];
-  children.push(leftSlot);
+  const children = [leftSlot];
   if (labelEl) children.push(labelEl);
   children.push(rightSlot);
 
   const btn = b(
     "button",
     {
-      type: btnProps.type ?? "button",
+      type: btnType ?? "button",
       className: classes,
       "aria-busy": loading ? "true" : "false",
       disabled: disabled || loading,
-      ...btnProps,
+      ...restBtnProps,
     },
     ...children
   );
+
+  if (typeof clickHandler === "function") {
+    btn.addEventListener("click", (e) => {
+      if (btn.disabled) return;
+      clickHandler.call(btn, e);
+    });
+  }
 
   if (!text && !btn.getAttribute("aria-label")) {
     btn.setAttribute("aria-label", loading ? "Loading" : "Button");
@@ -91,20 +111,17 @@ export default function Button({
 
   const mountSpinner = () => {
     unmountSpinner();
-    const slot = iconPosition === "left" ? leftSlot : rightSlot;
-    slot.appendChild(spinnerEl);
+    (iconPosition === "left" ? leftSlot : rightSlot).appendChild(spinnerEl);
   };
   const unmountSpinner = () => {
     if (spinnerEl.parentNode) spinnerEl.parentNode.removeChild(spinnerEl);
   };
   const showIcons = (show) => {
-    if (leftIconEl || rightIconEl) {
-      leftSlot.innerHTML = "";
-      rightSlot.innerHTML = "";
-      if (show) {
-        if (leftIconEl) leftSlot.appendChild(leftIconEl);
-        if (rightIconEl) rightSlot.appendChild(rightIconEl);
-      }
+    leftSlot.textContent = "";
+    rightSlot.textContent = "";
+    if (show) {
+      if (leftIconEl) leftSlot.appendChild(leftIconEl);
+      if (rightIconEl) rightSlot.appendChild(rightIconEl);
     }
   };
 
@@ -117,11 +134,12 @@ export default function Button({
   }
 
   btn.setLoading = (isLoading) => {
-    btn.classList.toggle("is-loading", !!isLoading);
-    btn.setAttribute("aria-busy", isLoading ? "true" : "false");
-    btn.disabled = !!isLoading || !!disabled;
+    const on = !!isLoading;
+    btn.classList.toggle("is-loading", on);
+    btn.setAttribute("aria-busy", on ? "true" : "false");
+    btn.disabled = on || !!disabled;
 
-    if (isLoading) {
+    if (on) {
       showIcons(false);
       mountSpinner();
     } else {
@@ -129,8 +147,8 @@ export default function Button({
       showIcons(true);
     }
 
-    if (!text && !btnProps["aria-label"] && !btnProps.title) {
-      btn.setAttribute("aria-label", isLoading ? "Loading" : "Button");
+    if (!text && !restBtnProps["aria-label"] && !restBtnProps.title) {
+      btn.setAttribute("aria-label", on ? "Loading" : "Button");
     }
   };
 

@@ -56,6 +56,12 @@
   animation: dash 1.5s ease-in-out infinite;
 }
 
+.btn-slot {
+  display: flex;
+  height: 100%;
+  align-items: center;
+}
+
 @keyframes spin {
   100% {
     transform: rotate(360deg);

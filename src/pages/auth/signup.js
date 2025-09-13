@@ -3,12 +3,18 @@ import Alert from "../../components/ui/alert.js";
 import { Input } from "../../components/ui/input.js";
 import { OTPInput } from "../../components/ui/otp-input.js";
 import Select from "../../components/ui/select.js";
+import { getLocalData } from "../../utils/auth.js";
 import { b } from "../../utils/component-builder.js";
-import { timeFormatter } from "../../utils/formatters.js";
-
-const state = { phone: "", email: "", password: "", country: "1", otp: "" };
+import { formatPhone, timeFormatter } from "../../utils/formatters.js";
 
 export function SignUpPage() {
+  const state = getLocalData("sign-up") ?? {
+    phone: "",
+    email: "",
+    password: "",
+    otp: "",
+  };
+
   const content = b("div");
 
   function buildForm() {
@@ -17,14 +23,33 @@ export function SignUpPage() {
       className: "register-country-selector",
       options: [
         { id: "1", name: "+1" },
-        { id: "2", name: "+998" },
-        { id: "3", name: "+2" },
+        { id: "3", name: "+7" },
       ],
       setValue: (v) => {
         state.country = v;
         render();
       },
     });
+
+    function complatePhone() {
+      document.querySelector(".otp-group").children[0].focus();
+
+      const timer = setInterval(() => {
+        seconds -= 1;
+
+        if (seconds < 0) {
+          clearInterval(timer);
+          smsAlert.querySelector(".alert-text").textContent =
+            "SMS code expired";
+        } else {
+          smsAlert.querySelector(
+            ".alert-text"
+          ).textContent = `SMS was sent to your number +1 345 673-56-67 It will be valid for ${timeFormatter(
+            seconds
+          )}`;
+        }
+      }, 1000);
+    }
 
     const phoneInput = Input({
       type: "text",
@@ -35,7 +60,11 @@ export function SignUpPage() {
       placeholder: "345 567-23-56",
       onInput: (v, e) => {
         state.phone = v;
-        e.target.value = state.phone;
+        e.target.value = formatPhone(state.phone);
+        if (v.length == 13) {
+          complatePhone();
+          // document.querySelector(".otp-group").children[0].focus();
+        }
       },
     });
 
@@ -48,6 +77,7 @@ export function SignUpPage() {
 
     const optInput = OTPInput({
       len: 4,
+      value: state.otp,
       label: "Code from SMS",
       onComplete: (v) => (state.otp = v),
     });
@@ -76,29 +106,15 @@ export function SignUpPage() {
       },
     });
     const alert = b("div");
-    let seconds = 5;
+    let seconds = 120;
 
     const smsAlert = Alert({
       text: `SMS was sent to your number +1 345 673-56-67 It will be valid for ${timeFormatter(
         seconds
       )}`,
     });
+
     alert.append(smsAlert);
-
-    // const timer = setInterval(() => {
-    //   seconds -= 1;
-
-    //   if (seconds < 0) {
-    //     clearInterval(timer);
-    //     smsAlert.querySelector(".alert-text").textContent = "SMS code expired";
-    //   } else {
-    //     smsAlert.querySelector(
-    //       ".alert-text"
-    //     ).textContent = `SMS was sent to your number +1 345 673-56-67 It will be valid for ${timeFormatter(
-    //       seconds
-    //     )}`;
-    //   }
-    // }, 1000);
 
     const form = b(
       "form",
@@ -125,5 +141,11 @@ export function SignUpPage() {
   }
 
   render();
-  return RegisterLayout({ content });
+  return RegisterLayout({
+    content,
+    state: {
+      key: "sign-up",
+      values: state,
+    },
+  });
 }

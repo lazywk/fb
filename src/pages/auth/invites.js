@@ -1,23 +1,29 @@
 import { RegisterLayout } from "../../components/layout/register-layout.js";
 import Button from "../../components/ui/button.js";
 import { Input } from "../../components/ui/input.js";
+import { getLocalData } from "../../utils/auth.js";
 import { b } from "../../utils/component-builder.js";
-
-const state = { phone: "", email: "", password: "", country: "1", otp: "" };
+import { toast } from "../../utils/show-toast.js";
 
 export function InviteMembers() {
   const content = b("div");
 
+  const state = getLocalData("invite") ?? [];
+
+  let fileds = {
+    email: "",
+  };
+
   function buildForm() {
     const emailInput = Input({
       type: "email",
-      value: state.email,
+      value: fileds.email,
       label: "Member’s Email",
       placeholder: "memberemail@gmail.com",
       name: "email",
       onInput: (v, e) => {
-        state.email = v.trim().toLowerCase();
-        e.target.value = state.email;
+        fileds.email = v.trim().toLowerCase();
+        e.target.value = fileds.email;
       },
     });
 
@@ -25,6 +31,32 @@ export function InviteMembers() {
       src: "/src/assets/plus-icon.svg",
       width: 12,
     });
+    console.log(state);
+    
+
+    function renderMembers() {
+      const list = form.querySelector(".invited-members-list");
+      list.innerHTML = "";
+      state?.forEach((usr) => {
+        const usrItem = b(
+          "div",
+          { className: "invited-member-item" },
+          b("p", { className: "member-email" }, usr),
+          b(
+            "span",
+            {
+              className: "remove-member-icon",
+              onClick: () => {
+                state.members = state?.filter((s) => s !== usr);
+                renderMembers();
+              },
+            },
+            "Cancel"
+          )
+        );
+        list.appendChild(usrItem);
+      });
+    }
 
     const form = b(
       "form",
@@ -36,13 +68,24 @@ export function InviteMembers() {
         },
       },
       emailInput,
+      b("div", { className: "invited-members-list" }),
       Button({
         text: "Add another Member",
         type: "button",
         className: "add-member-btn",
         icon: img,
+        onClick: () => {
+          if (!state.includes(fileds.email)) {
+            state.push(fileds.email);
+          } else {
+            toast.success("Member already invited");
+          }
+          emailInput.setValue("");
+          renderMembers();
+        },
       })
     );
+    renderMembers();
 
     return form;
   }
@@ -53,5 +96,11 @@ export function InviteMembers() {
   }
 
   render();
-  return RegisterLayout({ content });
+  return RegisterLayout({
+    content,
+    state: {
+      key: "invite",
+      values: state,
+    },
+  });
 }

@@ -35,6 +35,14 @@
   width: 100%;
   border-top: 1px solid #e4e6e8;
   padding: 20px 40px 24px;
+
+  & button {
+    border-radius: 18px;
+  }
+}
+
+.register-prevous svg {
+  transform: rotateY(180deg);
 }
 
 .register-cover {
@@ -113,14 +121,41 @@
 
 .add-member-btn {
   justify-content: flex-start;
+  align-items: center;
   background-color: transparent;
   color: $primary-color;
   width: auto;
-  max-width: 180px;
+  max-width: 200px;
 }
 
 .add-member-btn:hover {
   background-color: #3f8cff2b;
+}
+
+.invited-members-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.invited-member-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #86a9e23e;
+  padding: 10px 14px;
+  border-radius: 14px;
+  color: #0a1629;
+}
+
+.remove-member-icon {
+  color: rgb(203, 19, 19);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.remove-member-icon:hover {
+  scale: 105%;
 }
 
 .welcome-content {

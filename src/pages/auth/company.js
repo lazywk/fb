@@ -2,43 +2,47 @@ import { RegisterLayout } from "../../components/layout/register-layout.js";
 import { Input } from "../../components/ui/input.js";
 import PillGroup from "../../components/ui/pill-group.js";
 import Select from "../../components/ui/select.js";
+import { getLocalData } from "../../utils/auth.js";
 import { b } from "../../utils/component-builder.js";
-
-const state = {};
 
 export function TellCompany() {
   const content = b("div");
+  const state = getLocalData("company") ?? {
+    name: "",
+    direction: "",
+    teamSize: "1",
+  };
 
-  const emailInput = Input({
+  const companyName = Input({
     value: state.name,
     label: "Your Company’s Name",
     placeholder: "Company’s Name",
     name: "name",
     onInput: (v, e) => {
-      state.name = v.trim().toLowerCase();
+      state.name = v.trim();
       e.target.value = state.name;
     },
   });
 
-  const countrySelect2 = Select({
+  const direction = Select({
     className: "register-country-selector w-full",
     label: "Business Direction",
-    value: "1",
+    value: state?.direction,
     options: [
       { id: "1", name: "IT and programming" },
       { id: "2", name: "Banking" },
       { id: "3", name: "Delivery serices" },
     ],
     setValue: (v) => {
-      state.country = v;
+      state.direction = v;
     },
   });
 
   const phoneGroup2 = b(
     "div",
     { className: "register-phone-group" },
-    b("label", {}, "What describes you best?"),
-    b("div", { className: "inputs" }, countrySelect2)
+    b("label", {}, "Business Direction"),
+    b("div", { className: "inputs" }, direction)
   );
 
   const radioGroup = b(
@@ -58,9 +62,9 @@ export function TellCompany() {
         { value: "7", label: "51 - 100" },
         { value: "8", label: "101 - 500" },
       ],
-      defaultValue: "1",
+      defaultValue: state.teamSize,
       setValue: (v) => {
-        state.country = v;
+        state.teamSize = v;
       },
     })
   );
@@ -74,7 +78,7 @@ export function TellCompany() {
         console.log("submitted state: ", state);
       },
     },
-    emailInput,
+    companyName,
     phoneGroup2,
     radioGroup
   );
@@ -85,5 +89,11 @@ export function TellCompany() {
   }
 
   render();
-  return RegisterLayout({ content });
+  return RegisterLayout({
+    content,
+    state: {
+      key: "company",
+      values: state,
+    },
+  });
 }

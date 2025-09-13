@@ -15,3 +15,8 @@
 .radio-group-label input {
   cursor: pointer;
 }
+
+.radio-group-item {
+  display: flex;
+  gap: 5px;
+}
