@@ -4,13 +4,13 @@ import { b } from "../../utils/component-builder.js";
 
 export function WelcomePage() {
   const img = b("img", {
-    src: "/src/assets/welcome.svg",
+    src: "/assets/welcome.svg",
     width: 500,
   });
 
   const btn = Button({ text: "Let's start", iconPosition: "right" });
 
-  SVG("/src/assets/arrow-right.svg").then((svgEl) => {
+  SVG("/assets/arrow-right.svg").then((svgEl) => {
     btn.appendChild(svgEl);
   });
 

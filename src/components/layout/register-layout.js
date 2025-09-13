@@ -57,7 +57,7 @@ export function RegisterLayout({ content, state }) {
     onClick: () => render(1),
   });
 
-  SVG("/src/assets/arrow-right.svg").then((svgEl) => {
+  SVG("/assets/arrow-right.svg").then((svgEl) => {
     prevous.prepend(svgEl.cloneNode(true));
     next.appendChild(svgEl.cloneNode(true));
   });

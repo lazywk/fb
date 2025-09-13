@@ -22,7 +22,7 @@ export default function Alert({
       className: `alert ${className} alert-${variant}`.trim(),
       ...spanProps,
     },
-    Img({ src: "/src/assets/info.svg", width: 20 }),
+    Img({ src: "/assets/info.svg", width: 20 }),
     b("span", { className: "alert-text" }, text)
   );
 

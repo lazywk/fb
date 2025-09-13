@@ -16,7 +16,7 @@ export function SignInPage() {
       },
       "Your place to work Plan. Create. Control."
     ),
-    Img({ src: "/src/assets/auth-cover-img.svg", width: 440, height: 320 })
+    Img({ src: "/assets/auth-cover-img.svg", width: 440, height: 320 })
   );
 
   const signInForm = b(

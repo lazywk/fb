@@ -28,7 +28,7 @@ export function InviteMembers() {
     });
 
     const img = b("img", {
-      src: "/src/assets/plus-icon.svg",
+      src: "/assets/plus-icon.svg",
       width: 12,
     });
     console.log(state);
