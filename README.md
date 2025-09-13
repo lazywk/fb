@@ -28,15 +28,20 @@ Loyiha strukturasi zamonaviy frontend frameworklarga (React, Vue) o‘xshash, am
 
 ## 📂 Strukturasi
 
+## Loyiha Strukturasi
+
+```text
 project/
-├── public/ # Statik fayllar
+├── public/          # Statik fayllar (favicon, manifest va h.k.)
 ├── src/
-│ ├── assets/ # Rasmlar, css, svg
-│ ├── components/ # UI komponentlar
-│ ├── pages/ # Sahifalar
-│ ├── core/router.js # Hash router
-│ └── utils/ # Yordamchi funksiyalar
+│   ├── assets/      # Rasmlar, CSS, SVG
+│   ├── components/  # Qayta ishlatiladigan UI komponentlar
+│   ├── pages/       # Sahifalar
+│   ├── core/        # Asosiy tizim (masalan, router.js)
+│   └── utils/       # Yordamchi funksiyalar
 └── index.html
+
+
 
 ## 📦 Ishga tushirish
 
