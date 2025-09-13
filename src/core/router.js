@@ -1,5 +1,5 @@
 const routes = {
-  "#/fallback": () => import("../pages/initial.js").then((m) => m.InitialPage),
+  "#/": () => import("../pages/auth/welcome.js").then((m) => m.WelcomePage),
   "#/auth/sign-in": () =>
     import("../pages/auth/sign-in.js").then((m) => m.SignInPage),
   "#/auth/sign-up": () =>
@@ -10,18 +10,15 @@ const routes = {
     import("../pages/auth/company.js").then((m) => m.TellCompany),
   "#/auth/invite": () =>
     import("../pages/auth/invites.js").then((m) => m.InviteMembers),
-  "#/": () => import("../pages/auth/welcome.js").then((m) => m.WelcomePage),
-  "#/dashboard": () =>
-    import("../pages/dashboard/dashboard.js").then((m) => m.Dashboard),
 };
 
 export function initRouter(app) {
   async function loadRoute() {
-    const path = window.location.hash || "#/fallback";
-    const loader = routes[path];
+    const path = window.location.hash || "#/";
 
     app.innerHTML = "";
 
+    const loader = routes[path];
     if (loader) {
       const PageComponent = await loader();
       app.appendChild(PageComponent());

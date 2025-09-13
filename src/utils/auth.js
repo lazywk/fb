@@ -17,14 +17,14 @@ export function loginSuccess() {
 
 export function logout() {
   localStorage.clear();
-  window.location.replace("#/auth/sign-in");
+  window.location.replace("/#/auth/sign-in");
 }
 
 export function checkAuthentication() {
   const isAuthenticated = localStorage.getItem("isAuthenticated") ?? false;
-  if (isAuthenticated) {
-    window.location.replace("/#/");
-  } else logout();
+  if (!isAuthenticated) {
+    logout();
+  }
 }
 
 export const onboardingPaths = ["sign-up", "about", "company", "invite"];
