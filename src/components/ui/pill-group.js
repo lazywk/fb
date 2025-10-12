@@ -52,13 +52,11 @@ export default function PillGroup({
       b("span", {}, opt.label)
     );
 
-    // Mouse selects immediately
     el.onclick = () => {
       if (opt.disabled) return;
-      selectAndFocus(idx); // ← tanlov + fokus
+      selectAndFocus(idx);
     };
 
-    // Keyboard on the item itself
     el.onkeydown = (e) => {
       if (opt.disabled) return;
       handleKey(e, idx);
@@ -70,7 +68,6 @@ export default function PillGroup({
   const items = options.map(makeItem);
   items.forEach((el) => root.appendChild(el));
 
-  // --- Helpers ---
   function firstEnabledIndex() {
     return options.findIndex((o) => !o.disabled);
   }
@@ -81,27 +78,16 @@ export default function PillGroup({
     return -1;
   }
 
-  function focusIndex(nextIdx) {
-    if (nextIdx < 0 || nextIdx >= items.length) return;
-    if (options[nextIdx]?.disabled) return;
-    items.forEach((el) => el.setAttribute("tabindex", "-1"));
-    items[nextIdx].setAttribute("tabindex", "0");
-    items[nextIdx].focus();
-  }
-
-  // Tanlovni yangilab, fokusni ham beradi
   function selectAndFocus(nextIdx, commit = false) {
     if (nextIdx < 0 || nextIdx >= options.length) return;
     if (options[nextIdx]?.disabled) return;
 
-    // oldingi ni o‘chir
     if (items[currentIndex]) {
       items[currentIndex].dataset.active = "false";
       items[currentIndex].setAttribute("aria-checked", "false");
       items[currentIndex].setAttribute("tabindex", "-1");
     }
 
-    // yangisini yoq
     currentIndex = nextIdx;
     currentValue = options[currentIndex].value;
 
@@ -115,7 +101,6 @@ export default function PillGroup({
     if (commit && typeof setValue === "function") setValue(currentValue);
   }
 
-  // Arrow/Home/End ni tanlovga ham qo‘llash
   function handleKey(e, idx) {
     switch (e.key) {
       case " ":
@@ -126,12 +111,11 @@ export default function PillGroup({
       case "ArrowRight":
       case "ArrowDown": {
         e.preventDefault();
-        // keyingi enable bo‘lganini topamiz
         let i = idx;
         for (let k = 0; k < options.length; k++) {
           i = (i + 1) % options.length;
           if (!options[i].disabled) {
-            selectAndFocus(i); // ← faqat fokus emas, tanlov ham
+            selectAndFocus(i);
             break;
           }
         }
@@ -161,15 +145,12 @@ export default function PillGroup({
     }
   }
 
-  // Qo‘shimcha: agar foydalanuvchi fieldset’ni fokuslab qo‘ysa, keylarni tutib olish
-  // (masalan, brauzer/fokus boshqaruvi sababli)
   root.onkeydown = (e) => {
     const active = document.activeElement;
     const idx = items.indexOf(active);
     if (idx !== -1) handleKey(e, idx);
   };
 
-  // boshlang‘ich holatni aniq qo‘llash
   selectAndFocus(currentIndex, false);
 
   return root;

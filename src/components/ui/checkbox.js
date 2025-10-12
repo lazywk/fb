@@ -1,15 +1,14 @@
 import { b } from "../../utils/component-builder.js";
 
 /**
- * Controlled checkbox component.
  * @param {{
- *   label: string,             // Yorliq matni
- *   checked: boolean,          // Joriy holat (true/false)
- *   onChange: (v:boolean)=>void,// Holat o'zgarganda callback
- *   id?: string,               // ixtiyoriy ID (default: generated)
- *   name?: string,             // ixtiyoriy form name
- *   className?: string,        // ixtiyoriy qo‘shimcha klasslar
- *   disabled?: boolean         // ixtiyoriy disabled
+ *   label: string,
+ *   checked: boolean,
+ *   onChange: (v:boolean)=>void,
+ *   id?: string,
+ *   name?: string,
+ *   className?: string,
+ *   disabled?: boolean
  * }} props
  */
 export default function Checkbox({

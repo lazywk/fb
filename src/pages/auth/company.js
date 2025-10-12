@@ -5,6 +5,23 @@ import Select from "../../components/ui/select.js";
 import { getLocalData } from "../../utils/auth.js";
 import { b } from "../../utils/component-builder.js";
 
+const timeSizeOptions = [
+  { value: "1", label: "Only me" },
+  { value: "2", label: "2 - 5" },
+  { value: "3", label: "6 - 10" },
+  { value: "4", label: "11-20" },
+  { value: "5", label: "21 - 40" },
+  { value: "6", label: "41 - 50" },
+  { value: "7", label: "51 - 100" },
+  { value: "8", label: "101 - 500" },
+];
+
+const departmentOptions = [
+  { id: "1", name: "IT and programming" },
+  { id: "2", name: "Banking" },
+  { id: "3", name: "Delivery serices" },
+];
+
 export function TellCompany() {
   const content = b("div");
   const state = getLocalData("company") ?? {
@@ -28,11 +45,7 @@ export function TellCompany() {
     className: "register-country-selector w-full",
     label: "Business Direction",
     value: state?.direction,
-    options: [
-      { id: "1", name: "IT and programming" },
-      { id: "2", name: "Banking" },
-      { id: "3", name: "Delivery serices" },
-    ],
+    options: departmentOptions,
     setValue: (v) => {
       state.direction = v;
     },
@@ -52,16 +65,7 @@ export function TellCompany() {
     PillGroup({
       // className: "register-country-selector w-full",
       name: "teamSize",
-      options: [
-        { value: "1", label: "Only me" },
-        { value: "2", label: "2 - 5" },
-        { value: "3", label: "6 - 10" },
-        { value: "4", label: "11-20" },
-        { value: "5", label: "21 - 40" },
-        { value: "6", label: "41 - 50" },
-        { value: "7", label: "51 - 100" },
-        { value: "8", label: "101 - 500" },
-      ],
+      options: timeSizeOptions,
       defaultValue: state.teamSize,
       setValue: (v) => {
         state.teamSize = v;

@@ -4,6 +4,12 @@ import Select from "../../components/ui/select.js";
 import { getLocalData } from "../../utils/auth.js";
 import { b } from "../../utils/component-builder.js";
 
+const roleOptions = [
+  { id: "1", name: "Business Owner" },
+  { id: "2", name: "HR Manaer" },
+  { id: "3", name: "Other" },
+];
+
 export function TellAbout() {
   const state = getLocalData("about") ?? {
     business_type: "",
@@ -39,11 +45,7 @@ export function TellAbout() {
     value: state.best_role,
     className: "register-country-selector w-full",
     label: "Business Owner",
-    options: [
-      { id: "1", name: "Business Owner" },
-      { id: "2", name: "HR Manaer" },
-      { id: "3", name: "Other" },
-    ],
+    options: roleOptions,
     setValue: (v) => {
       state.best_role = v;
       render();
