@@ -1,10 +1,7 @@
-import { SidebarLayout } from "../components/layout/sidebar-layout.js";
+import AppSidebar from "../components/sidebar/index.js";
+import { onAfterRouterChange } from "../utils/router.js";
 
 function lazyImport(path, exportName) {
-  /*
-      modules map ni dynamic yozmoqchi edim lekin bundler bilan muammo bo'lib qoldi
-      dynamic import qilishda path va filename lar o'zgarib ketgani hisobiga
-  */
   const modules = {
     "auth/welcome": () => import("../pages/auth/welcome.js"),
     "auth/sign-in": () => import("../pages/auth/sign-in.js"),
@@ -48,11 +45,31 @@ const routes = {
 };
 
 export function initRouter(app) {
+  const container = document.createElement("div");
+  container.className = "sidebar-layout";
+
+  const sidebar = AppSidebar();
+  const main = document.createElement("div");
+  main.className = "main-content";
+
+  container.appendChild(main);
+  app.appendChild(container);
+
   async function loadRoute() {
     const path = window.location.hash || "#/";
-    app.innerHTML = "";
-
     const loader = routes[path];
+
+    main.innerHTML = "";
+
+    if (path.startsWith("#/app")) {
+      if (!container.contains(sidebar)) {
+        container.insertBefore(sidebar, main);
+      }
+    } else {
+      if (container.contains(sidebar)) {
+        sidebar.remove();
+      }
+    }
 
     if (loader) {
       try {
@@ -60,16 +77,16 @@ export function initRouter(app) {
         const page =
           typeof PageComponent === "function" ? PageComponent() : PageComponent;
 
-        const layout = path.startsWith("#/app")
-          ? SidebarLayout({ content: page })
-          : page;
+        main.appendChild(page);
 
-        app.append(layout);
+        // after router change
+        onAfterRouterChange(path);
       } catch (err) {
-        app.innerHTML = "<h2>500 - Page Not Loaded</h2>";
+        main.innerHTML = "<h2>500 - Page Not Loaded</h2>";
+        console.error(err);
       }
     } else {
-      app.innerHTML = "<h2>404 - Page Not Found</h2>";
+      main.innerHTML = "<h2>404 - Page Not Found</h2>";
     }
   }
 

@@ -31,8 +31,6 @@ export function InviteMembersPage() {
       src: "/assets/plus-icon.svg",
       width: 12,
     });
-    console.log(state);
-    
 
     function renderMembers() {
       const list = form.querySelector(".invited-members-list");

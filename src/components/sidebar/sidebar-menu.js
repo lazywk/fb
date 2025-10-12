@@ -12,7 +12,7 @@ const SidebarMenu = () => {
 
   menuItems.forEach((element) => {
     const menuItem = SidebarMenuItem(element);
-    menuItem.dataset.path = element.path;
+    menuItem.dataset.key = element.key;
     menuItem.dataset.active = hash.endsWith(element.path);
 
     menuFragment.appendChild(menuItem);
