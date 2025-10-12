@@ -1,0 +1,5 @@
+import { b } from "../utils/component-builder.js";
+
+export function VacationsPage() {
+  return b("div", {}, "VacationsPage");
+}

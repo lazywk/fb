@@ -10,7 +10,7 @@ const roleOptions = [
   { id: "3", name: "Other" },
 ];
 
-export function TellAbout() {
+export function TellAboutPage() {
   const state = getLocalData("about") ?? {
     business_type: "",
     best_role: "",

@@ -5,7 +5,7 @@ import { getLocalData } from "../../utils/auth.js";
 import { b } from "../../utils/component-builder.js";
 import { toast } from "../../utils/show-toast.js";
 
-export function InviteMembers() {
+export function InviteMembersPage() {
   const content = b("div");
 
   const state = getLocalData("invite") ?? [];

@@ -22,7 +22,7 @@ const departmentOptions = [
   { id: "3", name: "Delivery serices" },
 ];
 
-export function TellCompany() {
+export function TellCompanyPage() {
   const content = b("div");
   const state = getLocalData("company") ?? {
     name: "",

@@ -1,7 +1,7 @@
 import { b } from "../../utils/component-builder.js";
 
 /**
- * @param {Object} [props]
+ * @param {Partial<HTMLAnchorElement>} [props]
  * @param {string} [props.to]
  * @param {string} [props.text]
  * @param {Partial<HTMLAnchorElement>} [props.linkProps]
@@ -25,7 +25,7 @@ export default function Link({ to = "/", text = "", ...linkProps } = {}) {
       className: classes,
       href,
       ...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {}),
-      ...linkProps,
+      // ...linkProps,
     },
     text
   );

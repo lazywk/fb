@@ -1,8 +1,17 @@
 import { b } from "../../utils/component-builder.js";
 
-export function Logo({ size = 32, withName = false } = {}) {
+/**
+ * @param {Object} props
+ * @param {string} [props.src]
+ * @param {string} [props.className]
+ * @param {"white" | "blue"} [props.color]
+ * @param {number} [props.size]
+ * @HTMLDivElement
+ */
+
+export function Logo({ size = 32, withName = false, color = "blue" } = {}) {
   const img = b("img", {
-    src: "/assets/logo.svg",
+    src: `/assets/logo-${color}.svg`,
     className: "logo-img",
     width: size,
   });
