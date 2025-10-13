@@ -1,75 +1,53 @@
+import { Header } from "../components/header/index.js";
 import AppSidebar from "../components/sidebar/index.js";
-import { onAfterRouterChange } from "../utils/router.js";
-
-function lazyImport(path, exportName) {
-  const modules = {
-    "auth/welcome": () => import("../pages/auth/welcome.js"),
-    "auth/sign-in": () => import("../pages/auth/sign-in.js"),
-    "auth/signup": () => import("../pages/auth/signup.js"),
-    "auth/about": () => import("../pages/auth/about.js"),
-    "auth/company": () => import("../pages/auth/company.js"),
-    "auth/invites": () => import("../pages/auth/invites.js"),
-
-    dashboard: () => import("../pages/dashboard.js"),
-    projects: () => import("../pages/projects.js"),
-    calendar: () => import("../pages/calendar.js"),
-    vacations: () => import("../pages/vacations.js"),
-    employees: () => import("../pages/employees.js"),
-    messenger: () => import("../pages/messenger.js"),
-    "info-portal": () => import("../pages/info-portal.js"),
-  };
-
-  const importer = modules[path];
-  if (!importer) {
-    throw new Error(`Unknown import path: ${path}`);
-  }
-
-  return () => importer().then((m) => m[exportName]);
-}
-
-const routes = {
-  "#/": lazyImport("auth/welcome", "WelcomePage"),
-  "#/auth/sign-in": lazyImport("auth/sign-in", "SignInPage"),
-  "#/auth/sign-up": lazyImport("auth/signup", "SignUpPage"),
-  "#/auth/about": lazyImport("auth/about", "TellAboutPage"),
-  "#/auth/company": lazyImport("auth/company", "TellCompanyPage"),
-  "#/auth/invite": lazyImport("auth/invites", "InviteMembersPage"),
-
-  "#/app/dashboard": lazyImport("dashboard", "DashboardPage"),
-  "#/app/projects": lazyImport("projects", "ProjectsPage"),
-  "#/app/calendar": lazyImport("calendar", "CalendarPage"),
-  "#/app/vacations": lazyImport("vacations", "VacationsPage"),
-  "#/app/employees": lazyImport("employees", "EmployeesPage"),
-  "#/app/messenger": lazyImport("messenger", "MessengerPage"),
-  "#/app/info-portal": lazyImport("info-portal", "InfoPortalPage"),
-};
+import { toggleNavigationActiveState } from "../components/sidebar/utils.js";
+import { isAuthenticated } from "../utils/auth.js";
+import { onAfterRouterChange, onBeforeRouterChange } from "../utils/router.js";
+import { routes } from "./router-utils.js";
 
 export function initRouter(app) {
   const container = document.createElement("div");
   container.className = "sidebar-layout";
 
-  const sidebar = AppSidebar();
+  let sidebar = null;
+  let header = null;
+  const isSignedIn = isAuthenticated();
+
+  const pagelayout = document.createElement("div");
   const main = document.createElement("div");
+  pagelayout.className = "page-layout";
   main.className = "main-content";
 
-  container.appendChild(main);
+  if (isSignedIn) {
+    sidebar = AppSidebar();
+    header = Header();
+    main.classList.add("signed");
+  } else main.classList.remove("signed");
+
+  container.appendChild(pagelayout);
   app.appendChild(container);
 
   async function loadRoute() {
     const path = window.location.hash || "#/";
     const loader = routes[path];
 
+    // before router change
+    onBeforeRouterChange(path);
+
     main.innerHTML = "";
 
     if (path.startsWith("#/app")) {
       if (!container.contains(sidebar)) {
-        container.insertBefore(sidebar, main);
+        pagelayout.appendChild(header);
+        container.insertBefore(sidebar, pagelayout);
+        toggleNavigationActiveState(path?.replace("#/app/", ""));
       }
     } else {
       if (container.contains(sidebar)) {
         sidebar.remove();
       }
     }
+    pagelayout.appendChild(main);
 
     if (loader) {
       try {

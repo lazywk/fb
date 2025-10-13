@@ -11,13 +11,12 @@ const AppSidebar = () => {
 
   const fragment = document.createDocumentFragment();
 
-  fragment.appendChild(SidebarHeader());
-  fragment.appendChild(SidebarMenu());
-  fragment.appendChild(SidebarBottom());
+  fragment.append(SidebarHeader(), SidebarMenu(), SidebarBottom());
 
   container.appendChild(fragment);
   sidebar.appendChild(container);
 
+  console.log("sidebar rendered");
   return sidebar;
 };
 

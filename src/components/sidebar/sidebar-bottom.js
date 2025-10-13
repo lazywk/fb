@@ -10,7 +10,7 @@ const SidebarBottom = () => {
 
   const logoutButton = document.createElement("button");
   logoutButton.className = "sidebar-logout-btn";
-  logoutButton.onclick = logout
+  logoutButton.onclick = logout;
 
   const logoutText = document.createElement("span");
   logoutText.textContent = "Logout";
@@ -18,9 +18,7 @@ const SidebarBottom = () => {
   logoutButton.innerHTML = logoutIcon;
   logoutButton.appendChild(logoutText);
 
-  content.appendChild(coverImg);
-  content.appendChild(logoutButton);
-
+  content.append(coverImg, logoutButton);
   return content;
 };
 

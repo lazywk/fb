@@ -1,0 +1,44 @@
+.page-header {
+  position: relative;
+}
+
+.page-header-back {
+  display: flex;
+  margin-bottom: 8px;
+  align-items: center;
+  gap: 13px;
+  color: $primary-color;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-size: 16px;
+  transition: all 100ms linear;
+
+  &:hover {
+    gap: 10px;
+  }
+}
+
+.page-header-content {
+  width: 100%;
+  display: grid;
+}
+
+.page-header-title {
+  font-size: 36px;
+  font-weight: 600;
+  color: #0a1629;
+}
+
+.page-header-right-box,
+.page-header-center-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.page-header-right-box {
+  justify-content: flex-end;
+}

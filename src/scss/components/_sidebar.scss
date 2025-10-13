@@ -1,10 +1,9 @@
 .sidebar {
-  padding: 16px;
   height: 100%;
 }
 
 .sidebar-container {
-  min-width: 200px;
+  min-width: 220px;
   background-color: #fff;
   border-radius: 24px;
   display: flex;
@@ -34,6 +33,11 @@
   position: relative;
 }
 
+.menu-item::after {
+  content: '';
+  transition: all 0.2s linear;
+}
+
 .menu-item[data-active="true"]::after {
   content: "";
   width: 4px;
@@ -46,17 +50,24 @@
   top: 0;
 }
 
+.menu-item .menu-link {
+  border-radius: 10px;
+  transition: all 0.2s linear;
+}
+
 .menu-item[data-active="true"] .menu-link {
   color: #3f8cff;
   font-weight: 700;
   background-color: #3f8cff1c;
-  border-radius: 10px;
-  transition: all 0.3 linear;
 }
 
 .menu-item[data-active="false"] .menu-link {
   color: #7d8592;
   font-weight: 600;
+
+  &:hover {
+    background-color: #3f8cff1c;
+  }
 }
 
 .menu-link {
@@ -103,5 +114,5 @@
 }
 
 .sidebar-logout-btn:hover {
-    background-color: #3f8cff1c;
+  background-color: #3f8cff1c;
 }

@@ -1,4 +1,5 @@
 $spacing-scale: 0 0.25rem 0.5rem 1rem 2rem 4rem;
+$grid-cols: 1 2 3 4 5 6 7 8 9 10 11 12;
 
 @for $i from 1 through (length($spacing-scale) - 1) {
   .p-#{$i} {
@@ -85,4 +86,10 @@ $spacing-scale: 0 0.25rem 0.5rem 1rem 2rem 4rem;
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none;
+}
+
+@for $i from 1 through (length($grid-cols) - 1) {
+  .grid-cols-#{$i} {
+    grid-template-columns: repeat(#{$i}, 1fr);
+  }
 }

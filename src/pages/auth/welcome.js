@@ -5,13 +5,21 @@ import { b } from "../../utils/component-builder.js";
 
 export function WelcomePage() {
   checkAuthentication();
-  
+
   const img = b("img", {
     src: "/assets/welcome.svg",
     width: 500,
   });
 
-  const btn = Button({ text: "Let's start", iconPosition: "right" });
+  function handleStart() {
+    window.location.replace("/#/app/dashboard");
+  }
+
+  const btn = Button({
+    text: "Let's start",
+    iconPosition: "right",
+    onclick: handleStart,
+  });
 
   SVG("/assets/arrow-right.svg").then((svgEl) => {
     btn.appendChild(svgEl);

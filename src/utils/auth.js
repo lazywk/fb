@@ -27,6 +27,9 @@ export function checkAuthentication() {
   }
 }
 
+export const isAuthenticated = () =>
+  localStorage.getItem("isAuthenticated") ?? false;
+
 export const onboardingPaths = ["sign-up", "about", "company", "invite"];
 
 export function getLocalData(storageKey) {

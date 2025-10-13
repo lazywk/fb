@@ -4,7 +4,7 @@ import { Input } from "../../components/ui/input.js";
 import Link from "../../components/ui/link.js";
 import { login, loginSuccess } from "../../utils/auth.js";
 import { b } from "../../utils/component-builder.js";
-import { showToast, toast } from "../../utils/show-toast.js";
+import { toast } from "../../utils/show-toast.js";
 
 export default function LoginForm() {
   const state = { email: "", password: "", rememberMe: false };
