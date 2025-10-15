@@ -18,7 +18,8 @@ const SidebarBottom = () => {
   logoutButton.innerHTML = logoutIcon;
   logoutButton.appendChild(logoutText);
 
-  content.append(coverImg, logoutButton);
+  // content.append(coverImg, logoutButton);
+  content.append(logoutButton);
   return content;
 };
 

@@ -16,7 +16,7 @@ const AppSidebar = () => {
   container.appendChild(fragment);
   sidebar.appendChild(container);
 
-  console.log("sidebar rendered");
+  console.log("rendered: Sidebar");
   return sidebar;
 };
 

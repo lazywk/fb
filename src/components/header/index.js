@@ -27,7 +27,7 @@ const Header = () => {
   container.className = "header";
   container.appendChild(fragment);
 
-  console.log("header rendered");
+  console.log("rendered: Header");
   return container;
 };
 

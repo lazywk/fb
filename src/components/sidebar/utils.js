@@ -12,7 +12,7 @@ export function toggleNavigationActiveState(hash) {
   const menuItems = document.querySelector(".menu-list");
   if (menuItems && menuItems.childNodes.length) {
     menuItems.childNodes.forEach((element) => {
-      if (element.dataset.key?.startsWith(hash)) {
+      if (hash?.startsWith(element.dataset.key)) {
         element.dataset.active = true;
       } else element.dataset.active = false;
     });

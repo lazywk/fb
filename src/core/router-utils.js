@@ -14,6 +14,7 @@ function lazyImport(path, exportName) {
     employees: () => import("../pages/employees.js"),
     messenger: () => import("../pages/messenger.js"),
     "info-portal": () => import("../pages/info-portal.js"),
+    events: () => import("../pages/events.js"),
   };
 
   const importer = modules[path];
@@ -39,6 +40,7 @@ const routes = {
   "#/app/employees": lazyImport("employees", "EmployeesPage"),
   "#/app/messenger": lazyImport("messenger", "MessengerPage"),
   "#/app/info-portal": lazyImport("info-portal", "InfoPortalPage"),
+  "#/app/dashboard/events": lazyImport("events", "EventsPage"),
 };
 
 export { routes };

@@ -15,7 +15,7 @@ export function initRouter(app) {
 
   const pagelayout = document.createElement("div");
   const main = document.createElement("div");
-  pagelayout.className = "page-layout";
+  pagelayout.className = "page-layout no-scrollbar";
   main.className = "main-content";
 
   if (isSignedIn) {

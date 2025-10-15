@@ -88,6 +88,26 @@ $grid-cols: 1 2 3 4 5 6 7 8 9 10 11 12;
   user-select: none;
 }
 
+.grid {
+  display: grid;
+}
+
+.flex {
+  display: flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
 @for $i from 1 through (length($grid-cols) - 1) {
   .grid-cols-#{$i} {
     grid-template-columns: repeat(#{$i}, 1fr);
