@@ -1,0 +1,16 @@
+.priority-tag {
+  text-transform: capitalize;
+  font-size: 14px;
+  gap: 10px;
+}
+
+.priority-medium {
+  color: #ffbd21;
+}
+
+.priority-low {
+  .priority-icon {
+    transform: rotate(180deg);
+  }
+  color: #0ac947;
+}

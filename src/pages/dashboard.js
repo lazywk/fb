@@ -1,4 +1,5 @@
 import { Card } from "../components/ui/card";
+import { Activities } from "../views/dashboard/activities";
 import { DashboardNearestEvents } from "../views/dashboard/events";
 import { DashboardHeader } from "../views/dashboard/header";
 import { DashboardProjects } from "../views/dashboard/projects";
@@ -16,7 +17,12 @@ export function DashboardPage() {
     Card(DashboardNearestEvents())
   );
 
-  container.append(DashboardHeader(), worksection, Card(DashboardProjects()));
+  const projectSection = document.createElement("section");
+  projectSection.className = "dashboard-work grid grid-cols-3 gap-3 mb-4";
+
+  projectSection.append(DashboardProjects(), Card(Activities()));
+
+  container.append(DashboardHeader(), worksection, projectSection);
 
   return container;
 }

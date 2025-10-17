@@ -1,5 +1,5 @@
 import { events } from "../data/dashboard";
 
-export const getNearestEvents = () => {
-  return events.slice(0, 3);
+export const getNearestEvents = (maxEventsCount = 4) => {
+  return events.slice(0, maxEventsCount);
 };

@@ -27,3 +27,44 @@ export function timeFormatter(pieceOfSeconds) {
     "0"
   )}`;
 }
+
+export function formatDate(dateStr) {
+  const [day, month, year] = dateStr.split("-");
+  const date = new Date(`${year}-${month}-${day}`);
+  return date.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
+export function formatDateTime(dateStr) {
+  const [datePart, timePart] = dateStr.split(" ");
+  const [day, month, year] = datePart.split("-").map(Number);
+  const [hour, minute] = timePart.split(":").map(Number);
+
+  const date = new Date(year, month - 1, day, hour, minute);
+  const now = new Date();
+
+  const isToday = date.toDateString() === now.toDateString();
+
+  const tomorrow = new Date(now);
+  tomorrow.setDate(now.getDate() + 1);
+  const isTomorrow = date.toDateString() === tomorrow.toDateString();
+
+  const timeString = date.toLocaleTimeString("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  });
+
+  if (isToday) return `Today | ${timeString}`;
+  if (isTomorrow) return `Tomorrow | ${timeString}`;
+
+  const dateString = date.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+  });
+
+  return `${dateString} | ${timeString}`;
+}

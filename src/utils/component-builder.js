@@ -1,3 +1,11 @@
+/**
+ *
+ * @param {keyof HTMLElementTagNameMap} tag
+ * @param {Partial<HTMLElement>} props
+ * @param  {...any} children
+ * @returns {HTMLElement}
+ */
+
 export function b(tag, props = {}, ...children) {
   const el = document.createElement(tag);
 
@@ -8,7 +16,7 @@ export function b(tag, props = {}, ...children) {
       el.addEventListener(attr.slice(2).toLowerCase(), v);
       continue;
     }
-    
+
     if (attr === "style" && v && typeof v === "object") {
       for (const [k, sv] of Object.entries(v)) {
         el.style[k] = sv;

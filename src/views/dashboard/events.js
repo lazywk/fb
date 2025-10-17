@@ -8,9 +8,9 @@ export function DashboardNearestEvents() {
 
   const list = document.createElement("ol");
   list.className = "dashboard-event-list";
-  const events = getNearestEvents();
+  const events = getNearestEvents(3);
 
-  list.append(...events.map((event) => EventItem(event)));
+  list.append(...events.map((event) => EventItem({...event, mini: true})));
 
   container.append(
     SeactionHeader({

@@ -1,0 +1,62 @@
+.project-item {
+  background-color: white;
+  border-radius: 24px;
+}
+.project-info,
+.project-data {
+  padding: 24px;
+}
+
+.project-info {
+  border-right: 1px solid #e4e6e8;
+}
+
+.project-info img {
+  border-radius: 10px;
+  width: 48px;
+  height: 48px;
+}
+
+.project-id {
+  font-size: 14px;
+  color: #91929e;
+}
+
+.project-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #0a1629;
+}
+
+.project-info-top {
+  margin-bottom: 20px;
+}
+
+.project-info-date {
+  gap: 8px;
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  font-size: 14px;
+  color: #7d8592;
+}
+
+.project-data-title {
+  color: #0a1629;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.calandar-sublabel {
+  color: #91929e;
+  font-size: 14px;
+}
+
+.project-tasks-count {
+  color: #0a1629;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+}

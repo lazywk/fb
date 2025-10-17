@@ -29,6 +29,7 @@ const EmployeeMiniCard = ({ id, full_name, job, level, photo, progress }) => {
   const ava = document.createElement("img");
   ava.src = `/assets/${photo}`;
   ava.width = 50;
+  ava.height = 50;
   avaContainer.appendChild(ava);
   circle.appendChild(avaContainer);
 

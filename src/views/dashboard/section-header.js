@@ -18,13 +18,15 @@ export function SeactionHeader({ title, href }) {
   detailBtn.className = "flex items-center section-header-link";
 
   const linkIcon = document.createElement("div");
-  const detailLink = document.createElement("a");
 
-  detailLink.href = `/#/app${href}`;
-  detailLink.textContent = "View all";
-  linkIcon.innerHTML = chevronRight;
+  if (href) {
+    const detailLink = document.createElement("a");
 
-  detailBtn.append(detailLink, linkIcon);
+    detailLink.href = `/#/app${href}`;
+    detailLink.textContent = "View all";
+    linkIcon.innerHTML = chevronRight;
+    detailBtn.append(detailLink, linkIcon);
+  }
 
   container.append(sectionTitle, detailBtn);
 
