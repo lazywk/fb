@@ -34,7 +34,7 @@
 }
 
 .menu-item::after {
-  content: '';
+  content: "";
   transition: all 0.2s linear;
 }
 
@@ -57,13 +57,11 @@
 
 .menu-item[data-active="true"] .menu-link {
   color: #3f8cff;
-  font-weight: 700;
   background-color: #3f8cff1c;
 }
 
 .menu-item[data-active="false"] .menu-link {
   color: #7d8592;
-  font-weight: 600;
 
   &:hover {
     background-color: #3f8cff1c;

@@ -26,7 +26,7 @@ export const projects = [
   {
     id: 3,
     project_id: "PN0001290",
-    name: "Food Delivery Service",
+    name: "Fortune website",
     logo: "project-3.png",
     created_at: "28-05-2020",
     priority: "low",

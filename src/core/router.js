@@ -1,9 +1,10 @@
 import { Header } from "../components/header/index.js";
 import AppSidebar from "../components/sidebar/index.js";
 import { toggleNavigationActiveState } from "../components/sidebar/utils.js";
+import useParams from "../hooks/use-params.js";
 import { isAuthenticated } from "../utils/auth.js";
 import { onAfterRouterChange, onBeforeRouterChange } from "../utils/router.js";
-import { routes } from "./router-utils.js";
+import { matchRoute, routes } from "./router-utils.js";
 
 export function initRouter(app) {
   const container = document.createElement("div");
@@ -29,7 +30,9 @@ export function initRouter(app) {
 
   async function loadRoute() {
     const path = window.location.hash || "#/";
-    const loader = routes[path];
+    const matched = matchRoute(path);
+    const loader = matched?.loader;
+    const params = matched?.params || {};
 
     // before router change
     onBeforeRouterChange(path);
@@ -52,12 +55,14 @@ export function initRouter(app) {
     if (loader) {
       try {
         const PageComponent = await loader();
+        if (JSON.stringify(params) !== "{}") {
+          const { setParams } = useParams();
+          setParams(params);
+        }
         const page =
           typeof PageComponent === "function" ? PageComponent() : PageComponent;
 
         main.appendChild(page);
-
-        // after router change
         onAfterRouterChange(path);
       } catch (err) {
         main.innerHTML = "<h2>500 - Page Not Loaded</h2>";

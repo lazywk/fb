@@ -1,25 +1,25 @@
 export const events = [
   {
     title: "Presentation of the new department",
-    date: "16-10-2025 19:00",
+    date: "21-10-2025 19:00",
     type: "meeting",
     priority: "medium",
   },
   {
     title: "Anna’s Birthday",
-    date: "16-10-2025 16:00",
+    date: "21-10-2025 16:00",
     type: "party",
     priority: "low",
   },
   {
     title: "Ray’s Birthday",
-    date: "17-10-2025 17:00",
+    date: "22-10-2025 17:00",
     type: "party",
     priority: "low",
   },
   {
     title: "Meeting with Development Team",
-    date: "17-10-2025 09:00",
+    date: "22-10-2025 09:00",
     type: "meeting",
     priority: "medium",
   },

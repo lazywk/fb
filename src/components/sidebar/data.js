@@ -7,7 +7,7 @@ const menuItems = [
   {
     key: "projects",
     label: "Projects",
-    path: "/projects",
+    path: "/projects/1",
   },
   {
     key: "calendar",

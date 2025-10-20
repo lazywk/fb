@@ -8,17 +8,16 @@ const SidebarMenu = () => {
   const list = document.createElement("ol");
   list.className = "menu-list";
 
-  const menuFragment = document.createDocumentFragment();
+  list.append(
+    ...menuItems.map((el) => {
+      const menuItem = SidebarMenuItem(el);
+      menuItem.dataset.key = el.key;
+      menuItem.dataset.active = hash.endsWith(el.path);
 
-  menuItems.forEach((element) => {
-    const menuItem = SidebarMenuItem(element);
-    menuItem.dataset.key = element.key;
-    menuItem.dataset.active = hash.endsWith(element.path);
+      return menuItem;
+    })
+  );
 
-    menuFragment.appendChild(menuItem);
-  });
-
-  list.appendChild(menuFragment);
   nav.appendChild(list);
 
   return nav;

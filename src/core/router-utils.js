@@ -35,6 +35,7 @@ const routes = {
 
   "#/app/dashboard": lazyImport("dashboard", "DashboardPage"),
   "#/app/projects": lazyImport("projects", "ProjectsPage"),
+  "#/app/projects/:id": lazyImport("projects", "ProjectsPage"),
   "#/app/calendar": lazyImport("calendar", "CalendarPage"),
   "#/app/vacations": lazyImport("vacations", "VacationsPage"),
   "#/app/employees": lazyImport("employees", "EmployeesPage"),
@@ -44,3 +45,27 @@ const routes = {
 };
 
 export { routes };
+
+export function matchRoute(path) {
+  for (const [routePath, loader] of Object.entries(routes)) {
+    const paramNames = [];
+    const regexPath = routePath.replace(/:([^/]+)/g, (_, key) => {
+      paramNames.push(key);
+      return "([^/]+)";
+    });
+
+    const regex = new RegExp(`^${regexPath}$`);
+    const match = path.match(regex);
+
+    if (match) {
+      const params = {};
+      paramNames.forEach((name, i) => {
+        params[name] = match[i + 1];
+      });
+
+      return { loader, params };
+    }
+  }
+
+  return null;
+}

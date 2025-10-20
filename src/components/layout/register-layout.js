@@ -96,7 +96,7 @@ export function RegisterLayout({ content, state }) {
   );
 
   function render(to, isInit) {
-    if (activeIndex == 3 && to > 0) {
+    if (activeIndex == 3) {
       const loginData = getLocalData("sign-up");
       login({
         email: loginData?.email ?? "test@gmail.com",
